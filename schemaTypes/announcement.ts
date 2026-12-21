@@ -1,4 +1,5 @@
 import {defineField, defineType} from 'sanity'
+import {editorialImage} from './editorialImage'
 
 export const announcement = defineType({
   name: 'announcement',
@@ -51,23 +52,7 @@ export const announcement = defineType({
       type: 'date',
       validation: (rule) => rule.required(),
     }),
-    defineField({
-      name: 'coverImage',
-      title: 'Imagen de portada',
-      type: 'image',
-      options: {hotspot: true},
-      fields: [
-        defineField({
-          name: 'alt',
-          title: 'Texto alternativo',
-          type: 'string',
-          validation: (rule) =>
-            rule
-              .required()
-              .custom((value) => !value || Boolean(value.trim()) || 'Describe la imagen.'),
-        }),
-      ],
-    }),
+    editorialImage('coverImage', 'Imagen de portada'),
     defineField({
       name: 'importance',
       title: 'Importancia',
